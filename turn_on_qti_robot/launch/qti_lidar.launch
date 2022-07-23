@@ -1,0 +1,41 @@
+<!-- Copyright (c) 2022 Qualcomm Innovation Center, Inc. All rights reserved. -->
+<!-- SPDX-License-Identifier: BSD-3-Clause-Clear -->
+
+<launch>
+    <arg name="rplidar_mode"  default="rplidar_A1_A2"
+    doc="opt: ls_M10, rplidar_A1_A2"/>
+
+    <param name="/lsm10_v2/truncated_mode" value="0"/>
+    <param name="/lsm10_v2/min_distance" type="double" value="0"/>
+    <param name="/lsm10_v2/max_distance" type="double" value="30"/>
+    <rosparam param="/lsm10_v2/disable_min">[0,30,60,90]</rosparam>
+    <rosparam param="/lsm10_v2/disable_max">[10,40,70,180]</rosparam>
+
+    <param name="/rplidarNode/angle_start"         type="double" value="0"  />
+    <param name="/rplidarNode/angle_end"           type="double" value="360"/>
+    <!-- <param name="/rplidarNode/angle_start"    type="double" value="270"/> -->
+    <!-- <param name="/rplidarNode/angle_end"      type="double" value="90"/>  -->
+    <!--<param name="/rplidarNode/angle_start"     type="double" value="315"/>-->
+    <!--<param name="/rplidarNode/angle_end"       type="double" value="135"/>-->
+    <!--<param name="/rplidarNode/angle_start"     type="double" value="250"/>-->
+    <!--<param name="/rplidarNode/angle_end"       type="double" value="110"/>-->
+    <param name="/rplidarNode/distance_min"        type="double" value="0"  />
+    <param name="/rplidarNode/distance_max"        type="double" value="30" />
+    <param name="/rplidarNode/is_parted"           type="bool"   value="false"/>
+    <param name="/rplidarNode/angle1_start"        type="double" value="40"/>
+    <param name="/rplidarNode/angle1_end"          type="double" value="50"/>
+    <param name="/rplidarNode/angle2_start"        type="double" value="130"/>
+    <param name="/rplidarNode/angle2_end"          type="double" value="140"/>
+    <param name="/rplidarNode/angle3_start"        type="double" value="220"/>
+    <param name="/rplidarNode/angle3_end"          type="double" value="230"/>
+    <param name="/rplidarNode/angle4_start"        type="double" value="310"/>
+    <param name="/rplidarNode/angle4_end"          type="double" value="320"/>
+
+    <group if="$(eval rplidar_mode == 'ls_M10')">
+        <include file="$(find lsm10_v2)/launch/lsm10_v2.launch"/>
+    </group>
+
+    <group if="$(eval rplidar_mode == 'rplidar_A1_A2')">
+        <include file="$(find rplidar_ros)/launch/rplidar.launch"/>
+    </group>
+</launch>
