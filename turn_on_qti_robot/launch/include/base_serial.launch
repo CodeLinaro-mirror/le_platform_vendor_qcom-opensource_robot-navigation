@@ -1,0 +1,24 @@
+<!-- Copyright (c) 2022 Qualcomm Innovation Center, Inc. All rights reserved. -->
+<!-- SPDX-License-Identifier: BSD-3-Clause-Clear -->
+
+<launch>
+    <arg name="smoother"  default="false"/>
+    <arg name="odom_frame_id"  default="odom_combined"/>
+
+    <node pkg="turn_on_qti_robot" type="qti_robot_node" name="qti_robot" output="screen" respawn="false">
+        <!-- <param name="usart_port_name"    type="string" value="/dev/qti_controller"/> -->
+        <param name="usart_port_name"    type="string" value="/dev/ttyUSB1"/>
+        <param name="serial_baud_rate"   type="int"    value="115200"/>
+        <param name="odom_frame_id"      type="string" value="$(arg odom_frame_id)"/>
+        <param name="robot_frame_id"     type="string" value="base_footprint"/>
+        <param name="gyro_frame_id"      type="string" value="gyro_link"/>
+        <remap if="$(arg smoother)" from="cmd_vel" to="smoother_cmd_vel"/>
+    </node>
+
+    <include if="$(arg smoother)"
+        file="$(find turn_on_qti_robot)/launch/include/velocity_smoother.launch" >
+    </include>
+</launch>
+
+
+

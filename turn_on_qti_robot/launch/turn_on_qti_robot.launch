@@ -1,0 +1,30 @@
+<!-- Copyright (c) 2022 Qualcomm Innovation Center, Inc. All rights reserved. -->
+<!-- SPDX-License-Identifier: BSD-3-Clause-Clear -->
+
+<launch>
+    <arg name="car_mode"  default="senior_akm"/>
+    <param name="if_akm_yes_or_no" value="no"/>
+
+    <arg name="navigation"  default="false"/>
+    <arg name="is_cartographer"  default="false"/>
+    <arg name="odom_frame_id"  default="odom_combined"/>
+
+    <include file="$(find turn_on_qti_robot)/launch/include/base_serial.launch">
+        <arg name="odom_frame_id"  value="$(arg odom_frame_id)"/>
+    </include>
+
+    <include file="$(find turn_on_qti_robot)/launch/include/teb_local_planner.launch" if="$(arg navigation)">
+    <!-- <include file="$(find turn_on_qti_robot)/launch/include/dwa_local_planner.launch" if="$(arg navigation)"> -->
+        <arg name="car_mode" value="$(arg car_mode)"/>
+    </include>
+
+    <include file="$(find turn_on_qti_robot)/launch/robot_model_visualization.launch">
+        <arg name="car_mode" value="$(arg car_mode)"/>
+    </include>
+
+    <include file="$(find turn_on_qti_robot)/launch/include/robot_pose_ekf.launch">
+        <arg name="is_cartographer" value="$(arg is_cartographer)"/>
+    </include>
+</launch>
+
+

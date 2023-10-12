@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2022 Qualcomm Innovation Center, Inc. All rights reserved. -->
+<!-- SPDX-License-Identifier: BSD-3-Clause-Clear -->
+
+<launch>
+    <node pkg="map_server" type="map_saver" name="map_saver1" args="-f ~/catkin_ws/src/turn_on_qti_robot/map/QTI" output="screen">
+    </node>
+</launch>
